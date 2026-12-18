@@ -4,6 +4,8 @@ Author: Tiago Jacinto. Topic: the classroom case, hypertension (the project of s
 
 This repository is for the demonstration of session 5: give an AI agent (OpenCode) one task on a branch, read its diff, check one number, and record the use. The report has no figure: the agent adds it.
 
+Students: make your own copy with "Use this template", then follow the agent worksheet of session 5 on the course site (tiagojacinto.eu/iis-2627).
+
 All data are synthetic. They describe no real person.
 
 ## Files

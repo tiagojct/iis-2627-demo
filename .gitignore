@@ -25,3 +25,6 @@ figures/*
 data/raw/private/
 .DS_Store
 Thumbs.db
+
+# Your own check of one number (agent worksheet, Part C)
+check.R
