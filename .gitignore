@@ -13,7 +13,6 @@ Rplots.pdf
 *.quarto_ipynb
 report.html
 report.docx
-presentation.html
 
 # Outputs that the scripts write again
 data/processed/*

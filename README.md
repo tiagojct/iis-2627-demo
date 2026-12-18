@@ -20,13 +20,10 @@ All data are synthetic. They describe no real person.
 | `dictionary.csv` | Dictionary of the variables that you create or collect |
 | `code-list.csv` | The code list of the case definition (session 4) |
 | `report.qmd` | The report. Render it to HTML and Word |
-| `presentation.qmd` | The slides of the presentation |
 | `references.bib`, `vancouver.csl` | References and citation style |
-| `questionnaire/` | The LimeSurvey form of session 4 (`.lss`) and its export |
 | `ai-declaration.md` | Use of AI in the project |
 | `AGENTS.md` | Rules for an AI agent in this repository |
 | `opencode.json` | Permission rules for OpenCode: it asks before each edit and each command, and it cannot push |
-| `CODECHECK.md` | How another student tests this project |
 | `codespace-setup.sh` | Installs R, the R packages, Quarto and OpenCode in a GitHub codespace. Run it with `bash codespace-setup.sh` |
 
 ## How to run
@@ -40,7 +37,7 @@ Write the steps so that someone who did not work on the project can follow them.
 
 ## Expected results
 
-Git ignores the rendered report. The checker compares the render with this section. Keep it up to date.
+Git ignores the rendered report. The teacher compares the render of a clean clone with this section. Keep it up to date.
 
 - Number of patients in the analysis: [number]
 - Main result: [one sentence with the number that answers the question]
