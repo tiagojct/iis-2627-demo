@@ -1,7 +1,7 @@
 ---
-title: "Title of the report"
-subtitle: "Your topic"
-author: "Your name"
+title: "Blood pressure control in adults with hypertension"
+subtitle: "Synthetic primary care data, 2023 to 2026"
+author: "Tiago Jacinto (demonstration)"
 date: today
 lang: en-GB
 format:
@@ -18,25 +18,86 @@ execute:
   message: false
 ---
 
+```{r}
+#| label: setup
+library(tidyverse)
+library(here)
+library(gtsummary)
+
+patients <- read_csv(here("data", "processed", "patients.csv"))
+visits <- read_csv(here("data", "processed", "visits.csv"))
+
+visits_full <- visits |>
+  left_join(patients, by = "patient_id") |>
+  mutate(age = year(visit_date) - birth_year)
+```
+
 ## Question
 
-State the question in one or two sentences.
+What proportion of adults with hypertension in primary care have controlled blood pressure at their last visit? Is the proportion different in women and men?
 
 ## Data
 
-Describe the dataset: where it comes from, the number of patients and rows, the period and the main variables. The dictionary is in `data/raw/dictionary.csv`.
+The data are synthetic. They describe no real person. The extract has `r nrow(patients)` patients and `r nrow(visits)` visits between `r min(visits$visit_date, na.rm = TRUE)` and `r max(visits$visit_date, na.rm = TRUE)`. The data dictionary is in `data/raw/dictionary.csv`.
 
 ## Methods
 
-Describe the steps in the order of the scripts: import, cleaning, definitions, summaries. Cite the tools and the sources of the definitions.
+We imported and cleaned the raw tables with R and the tidyverse [@wickham2023], in the script `scripts/01-import-clean.R`. We removed duplicate rows, recoded sex and the diagnosis codes with the data dictionary, and changed values outside the limits of the dictionary to missing. Blood pressure was controlled when the systolic value was below 140 mmHg and the diastolic value was below 90 mmHg. We made the descriptive table with gtsummary [@sjoberg2021] and this report with Quarto [@allaire2026].
 
 ## Results
 
-Report the main results with a table or a figure. Write the numbers with inline code, so that they follow the data.
+```{r}
+#| label: last-visit
+last_visit <- visits_full |>
+  filter(!is.na(visit_date)) |>
+  group_by(patient_id) |>
+  slice_max(visit_date, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  mutate(controlled = systolic_bp < 140 & diastolic_bp < 90)
+
+n_controlled <- sum(last_visit$controlled, na.rm = TRUE)
+n_known <- sum(!is.na(last_visit$controlled))
+pct_controlled <- round(100 * n_controlled / n_known)
+```
+
+At the last visit, `r n_controlled` of `r n_known` patients (`r pct_controlled`%) had controlled blood pressure. @tbl-patients describes the patients by sex.
+
+```{r}
+#| label: tbl-patients
+#| tbl-cap: "Patients by sex."
+first_visit <- visits_full |>
+  filter(!is.na(visit_date)) |>
+  group_by(patient_id) |>
+  slice_min(visit_date, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  select(patient_id, age_first_visit = age)
+
+patient_table <- patients |>
+  left_join(first_visit, by = "patient_id") |>
+  left_join(count(visits, patient_id, name = "n_visits"), by = "patient_id") |>
+  left_join(select(last_visit, patient_id, controlled), by = "patient_id")
+
+patient_table |>
+  select(sex, age_first_visit, icd10_code, n_visits, controlled) |>
+  tbl_summary(
+    by = sex,
+    label = list(
+      age_first_visit ~ "Age at the first visit, years",
+      icd10_code ~ "Diagnosis, ICD-10",
+      n_visits ~ "Number of visits",
+      controlled ~ "BP controlled at the last visit"
+    ),
+    type = list(n_visits ~ "continuous"),
+    missing_text = "Missing"
+  )
+```
 
 ## Limitations
 
-State what the data and the methods cannot show.
+- The data are synthetic. The results say nothing about real patients.
+- `r sum(is.na(patients$sex))` patients have no sex recorded. The table leaves them out.
+- `r sum(is.na(last_visit$systolic_bp) | is.na(last_visit$diastolic_bp))` patients have a missing blood pressure value at the last visit. For `r sum(is.na(last_visit$controlled))` of them, the control status is unknown: both values are missing, or the known value is below its limit.
+- Values outside the limits of the dictionary became missing. We do not know the correct values.
 
 ## References
 

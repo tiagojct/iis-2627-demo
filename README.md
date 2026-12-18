@@ -1,6 +1,8 @@
-# [Title of the project]
+# Demonstration: an AI agent in a codespace
 
-Author: [Your name]. Topic: [topic]. IIS 2026/27, MEDS, FMUP.
+Author: Tiago Jacinto. Topic: the classroom case, hypertension (the project of session 2). IIS 2026/27, MEDS, FMUP.
+
+This repository is for the demonstration of session 5: give an AI agent (OpenCode) one task on a branch, read its diff, check one number, and record the use. The report has no figure: the agent adds it.
 
 All data are synthetic. They describe no real person.
 
@@ -23,12 +25,13 @@ All data are synthetic. They describe no real person.
 | `AGENTS.md` | Rules for an AI agent in this repository |
 | `opencode.json` | Permission rules for OpenCode: it asks before each edit and each command, and it cannot push |
 | `CODECHECK.md` | How another student tests this project |
+| `codespace-setup.sh` | Installs R, the R packages, Quarto and OpenCode in a GitHub codespace. Run it with `bash codespace-setup.sh` |
 
 ## How to run
 
-1. Install the R packages: [list the packages].
+1. Install the R packages: tidyverse, here, janitor, gtsummary. In a codespace, run `bash codespace-setup.sh`: it installs R, the packages, Quarto and OpenCode.
 2. Open `iis-project.Rproj` in RStudio.
-3. Run the scripts in `scripts/` in the order of their numbers: [list the scripts].
+3. Run the scripts in `scripts/` in the order of their numbers: `01-import-clean.R`, then `02-summaries.R`.
 4. Render `report.qmd`. The result is `report.html` and `report.docx`.
 
 Write the steps so that someone who did not work on the project can follow them.

@@ -1,0 +1,21 @@
+table,variable,label,type,unit,allowed_values,missing_code,source
+patients,patient_id,Pseudonymised patient identifier,text,,P followed by four digits,not allowed,Synthetic EHR: assigned at extraction
+patients,birth_year,Year of birth,integer,year,1933 to 1994,empty cell,Synthetic EHR: demographics
+patients,sex,Sex,categorical,,"M = male, F = female; raw exports can also use 1 = male, 2 = female",empty cell,Synthetic EHR: demographics
+patients,diagnosis_date,Date of diagnosis,date (YYYY-MM-DD),,not after the first visit,empty cell,Synthetic EHR: problem list
+patients,icpc2_code,"Diagnosis code, ICPC-2",categorical,,"K86, K87",empty cell,Synthetic EHR: problem list; ICPC-2 (wonca2005)
+patients,icd10_code,"Diagnosis code, ICD-10",categorical,,"I10, I11, I12, I13, I15",empty cell,Synthetic EHR: problem list; ICD-10 (who2019)
+visits,patient_id,Pseudonymised patient identifier,text,,P followed by four digits,not allowed,Synthetic EHR: assigned at extraction
+visits,visit_date,Date of the visit,date (YYYY-MM-DD),,2023-01-02 to 2026-09-30,empty cell,Synthetic EHR: visit record
+visits,systolic_bp,Systolic blood pressure,integer,mmHg,80 to 240,empty cell,Synthetic EHR: visit record
+visits,diastolic_bp,Diastolic blood pressure,integer,mmHg,40 to 140,empty cell,Synthetic EHR: visit record
+visits,heart_rate_bpm,Heart rate,integer,beats/min,40 to 130,empty cell,Synthetic EHR: visit record
+visits,weight_kg,Body weight,decimal,kg,30 to 250,empty cell,Synthetic EHR: visit record
+medication,patient_id,Pseudonymised patient identifier,text,,P followed by four digits,not allowed,Synthetic EHR: assigned at extraction
+medication,atc_code,"Drug code, ATC",categorical,,"C09AA02, C09AA05, C09CA01, C08CA01, C03AA03, C03BA11, C07AB07, C02AC01",empty cell,Synthetic EHR: prescriptions; ATC (whocc2026)
+medication,drug_name,Active substance,categorical,,"enalapril, ramipril, losartan, amlodipine, hydrochlorothiazide, indapamide, bisoprolol, clonidine",empty cell,Synthetic EHR: prescriptions
+medication,start_date,Start of the prescription,date (YYYY-MM-DD),,,empty cell,Synthetic EHR: prescriptions
+medication,end_date,End of the prescription,date (YYYY-MM-DD),,,empty cell = ongoing,Synthetic EHR: prescriptions
+events,patient_id,Pseudonymised patient identifier,text,,P followed by four digits,not allowed,Synthetic EHR: assigned at extraction
+events,event_date,Date of the event,date (YYYY-MM-DD),,,empty cell,Synthetic hospital discharge record
+events,event_type,Type of event,categorical,,"stroke, myocardial_infarction",empty cell,Synthetic hospital discharge record
