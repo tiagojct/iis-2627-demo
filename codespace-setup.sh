@@ -9,7 +9,7 @@
 #
 #     bash codespace-setup.sh
 #
-# The first run takes about 5 to 8 minutes. You can run it again: it skips
+# The first run takes about 3 minutes. You can run it again: it skips
 # what is already installed. It asks for no password and no key.
 
 set -euo pipefail
